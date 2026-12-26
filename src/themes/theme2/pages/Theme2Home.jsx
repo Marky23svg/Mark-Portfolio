@@ -24,7 +24,7 @@ function MonogramMark() {
 }
 
 export default function Theme2Home() {
-  const reducedMotion = useReducedMotion();
+  useReducedMotion();
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
