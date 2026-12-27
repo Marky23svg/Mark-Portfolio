@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion as Motion, useReducedMotion } from "framer-motion";
 
@@ -24,11 +24,48 @@ function MonogramMark() {
 }
 
 export default function Theme2Home() {
-  useReducedMotion();
+  const reducedMotion = useReducedMotion();
   const [selectedImage, setSelectedImage] = useState(null);
+  const stackRef = useRef(null);
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    if (!stack) return undefined;
+    const pages = Array.from(stack.querySelectorAll(":scope > .theme2-page"));
+    const sticky = window.matchMedia("(min-width: 768px) and (min-height: 700px)");
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const active = sticky.matches && !reducedMotion;
+      const top = stack.getBoundingClientRect().top + window.scrollY;
+      const h = pages[0]?.offsetHeight || window.innerHeight;
+      pages.forEach((page, i) => {
+        const p = active ? Math.max(0, Math.min(1, (window.scrollY - (top + i * h)) / h)) : 0;
+        page.style.setProperty("--recede", p.toFixed(4));
+        page.classList.toggle("theme2-page--recede", p > 0.001);
+      });
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      pages.forEach((page) => {
+        page.style.removeProperty("--recede");
+        page.classList.remove("theme2-page--recede");
+      });
+    };
+  }, [reducedMotion]);
 
   return (
-    <div className="theme2-stack font-geist">
+    <div ref={stackRef} className="theme2-stack font-geist">
       <section className="theme2-page relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-white font-geist text-black md:min-h-0">
         <HelmetHero className="absolute inset-0" />
 

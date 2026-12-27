@@ -2,12 +2,16 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { vertexShader, fragmentShader } from "./heroShaders";
-import { DEPTH } from "./heroDepth";
+import { DEPTH, WAVE } from "./heroDepth";
 
 const RADII = [175, 150, 122, 98, 76, 56];
 const REST = { x: 600, y: 500 };
 
 const clamp = (v) => Math.max(-1, Math.min(1, v));
+const smoothstep = (a, b, x) => {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
 // Frame-rate independent easing, where k is the step per 60fps frame
 const ease = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
 
@@ -46,6 +50,10 @@ function Scene({ urls, areaRef, full, calm }) {
       uLift: { value: 0 },
       uHelmetDepthAmt: { value: 0 },
       uShadow: { value: 0 },
+      uWavePos: { value: -0.2 },
+      uWaveWidth: { value: WAVE.waveWidth },
+      uWaveGlow: { value: 0 },
+      uWaveAlpha: { value: 1 },
     };
   }, [textures]);
 
@@ -89,25 +97,28 @@ function Scene({ urls, areaRef, full, calm }) {
     const state = input.current;
     const m = motion.current;
     const dt = Math.min(delta, 0.05);
-    const now = performance.now();
     if (!calm) m.time += dt;
 
-    const rect = gl.domElement.getBoundingClientRect();
-    const side = Math.min(rect.width, rect.height);
+    const canvas = gl.domElement;
+    const width = canvas.clientWidth || size.width;
+    const height = canvas.clientHeight || size.height;
+    const side = Math.min(width, height);
+    const recede = parseFloat(areaRef.current?.closest(".theme2-page")?.style.getPropertyValue("--recede") || "0") > 0.001;
     // The camera keeps looking at a resting cursor; the reveal times out
-    const active = state.inside && now - state.last < 3000;
+    const active = !recede && state.inside;
 
     // Idle: a slow figure-eight
-    let px = calm ? 0 : Math.sin(m.time * 0.35) * DEPTH.idle + state.tiltX;
-    let py = calm ? 0 : Math.sin(m.time * 0.7) * DEPTH.idle * 0.5 + state.tiltY;
+    let px = calm || recede ? 0 : Math.sin(m.time * 0.35) * DEPTH.idle + state.tiltX;
+    let py = calm || recede ? 0 : Math.sin(m.time * 0.7) * DEPTH.idle * 0.5 + state.tiltY;
     let target = REST;
-    if (state.inside && !calm) {
+    if (state.inside && !calm && !recede) {
       const area = areaRef.current.getBoundingClientRect();
       // Soft limit: movement eases off as the cursor nears the edges
       px = Math.sin(clamp(((state.x - area.left) / area.width) * 2 - 1) * Math.PI / 2);
       py = Math.sin(clamp(((state.y - area.top) / area.height) * 2 - 1) * Math.PI / 2);
     }
     if (active) {
+      const rect = canvas.getBoundingClientRect();
       target = {
         x: ((state.x - rect.left - (rect.width - side) / 2) / side) * 1206,
         y: ((state.y - rect.top - (rect.height - side)) / side) * 1206,
@@ -115,11 +126,16 @@ function Scene({ urls, areaRef, full, calm }) {
     }
 
     // Critically damped spring: smooth start and stop, no overshoot
-    const damping = 2 * Math.sqrt(DEPTH.stiffness);
-    m.vx += ((px - m.x) * DEPTH.stiffness - m.vx * damping) * dt;
-    m.vy += ((py - m.y) * DEPTH.stiffness - m.vy * damping) * dt;
-    m.x = calm ? 0 : m.x + m.vx * dt;
-    m.y = calm ? 0 : m.y + m.vy * dt;
+    if (recede) {
+      m.vx = 0;
+      m.vy = 0;
+    } else {
+      const damping = 2 * Math.sqrt(DEPTH.stiffness);
+      m.vx += ((px - m.x) * DEPTH.stiffness - m.vx * damping) * dt;
+      m.vy += ((py - m.y) * DEPTH.stiffness - m.vy * damping) * dt;
+      m.x = calm ? 0 : m.x + m.vx * dt;
+      m.y = calm ? 0 : m.y + m.vy * dt;
+    }
     m.hover += ((active ? 1 : 0) - m.hover) * (calm ? 1 : ease(0.07, dt));
     m.full += ((full ? 1 : 0) - m.full) * (calm ? 1 : ease(0.08, dt));
 
@@ -135,7 +151,7 @@ function Scene({ urls, areaRef, full, calm }) {
       u.uDots.value[i].set(dot.x, dot.y, dot.r);
     });
 
-    u.uView.value.set(rect.width, rect.height);
+    u.uView.value.set(width, height);
     u.uPointer.value.set(m.x, m.y);
     u.uFloat.value.set(0, calm ? 0 : Math.sin(m.time * 1.1) * 3);
     u.uTime.value = calm ? 2.2 : m.time;
@@ -152,6 +168,30 @@ function Scene({ urls, areaRef, full, calm }) {
     u.uHelmetDepthAmt.value = DEPTH.helmetDepth * amount;
     u.uShadow.value = DEPTH.shadow;
     u.uFull.value = m.full;
+
+    const cycle = WAVE.waveDuration + WAVE.holdDuration + WAVE.resetDuration;
+    const margin = WAVE.waveWidth + 0.06;
+    let wavePos = 1 + margin;
+    let waveGlow = 0;
+    let waveAlpha = 1;
+    if (!calm) {
+      const t = m.time % cycle;
+      if (t < WAVE.waveDuration) {
+        const k = t / WAVE.waveDuration;
+        wavePos = -margin + k * (1 + 2 * margin);
+        waveGlow = WAVE.waveGlow * smoothstep(0, 0.06, k) * (1 - smoothstep(0.94, 1, k));
+      } else if (t < WAVE.waveDuration + WAVE.holdDuration) {
+        const k = (t - WAVE.waveDuration) / Math.max(0.001, WAVE.holdDuration);
+        waveGlow = WAVE.waveGlow * (1 - smoothstep(0, 0.35, k));
+      } else {
+        const k = (t - WAVE.waveDuration - WAVE.holdDuration) / Math.max(0.001, WAVE.resetDuration);
+        waveAlpha = 1 - smoothstep(0, 1, k);
+      }
+    }
+    u.uWavePos.value = wavePos;
+    u.uWaveWidth.value = WAVE.waveWidth;
+    u.uWaveGlow.value = waveGlow;
+    u.uWaveAlpha.value = waveAlpha;
   });
 
   return (
@@ -194,6 +234,7 @@ export default function HeroStage({ urls, areaRef, full, fallbackSrc, className 
       <Canvas
         flat
         dpr={[1, 1.5]}
+        resize={{ offsetSize: true, scroll: false }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         frameloop={!visible ? "never" : calm ? "demand" : "always"}
       >

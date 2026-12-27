@@ -72,6 +72,12 @@
   .theme2-stack > .theme2-page:not(:first-child) .lg\:scale-100 {
     transform: scale(0.82) !important;
   }
+
+  .theme2-stack > .theme2-page.theme2-page--recede {
+    transform: scale(calc(1 - var(--recede, 0) * 0.16));
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

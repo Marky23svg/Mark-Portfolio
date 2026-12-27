@@ -11,3 +11,12 @@ export const DEPTH = {
   idle: 0,
   stiffness: 55,
 };
+
+// Infinite downward scan that reveals the helmet outline in helmet UV space.
+export const WAVE = {
+  waveDuration: 3.4,
+  waveWidth: 0.075,
+  waveGlow: 1.0,
+  holdDuration: 1.2,
+  resetDuration: 0.9,
+};

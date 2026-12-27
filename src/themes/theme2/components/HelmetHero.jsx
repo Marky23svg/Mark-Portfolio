@@ -7,6 +7,7 @@ import helmetOutline from "../assets/MarkHelmet-Outline.png";
 import outlineDepth from "../assets/MarkHelmet-Outline-depth-grayscale-1242x1266.png";
 import HeroStage from "./HeroStage.jsx";
 import TopographyBackground from "./TopographyBackground.jsx";
+import NextRaceCard from "./NextRaceCard.jsx";
 
 // Order matters: each image is followed by its depth map
 const urls = [portrait, portraitDepth, helmet, helmetDepth, helmetOutline, outlineDepth];
@@ -39,6 +40,11 @@ export default function HelmetHero({ className = "" }) {
       <h1 className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-[25%] sm:bottom-[30%] lg:bottom-[55%] z-10 text-center sm:text-left sm:left-8 sm:inset-x-auto md:left-12 font-montserrat font-black uppercase leading-[0.82] tracking-[-0.02em] text-neutral-800 text-[clamp(42px,10vw,100px)] lg:text-[clamp(42px,5vw,72px)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.08)]">
         Mark Justin <br></br> Canuel
       </h1>
+
+      {/* Next Race Card */}
+<div className="hidden sm:block absolute left-4 bottom-20 z-30 pointer-events-none sm:left-6 sm:bottom-6 md:left-8 md:bottom-8">
+  <NextRaceCard />
+</div>
 
       {/* Helmet toggle */}
       <div className="absolute left-1/2 -translate-x-1/2 bottom-6 z-20 sm:translate-x-0 sm:left-auto sm:right-8 sm:bottom-8 md:right-12 md:bottom-10">
