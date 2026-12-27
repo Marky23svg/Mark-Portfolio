@@ -42,7 +42,7 @@ function Scene({ urls, areaRef, full, calm }) {
       uFull: { value: 0 },
       uTurn: { value: 0 },
       uParallax: { value: 0 },
-      uShift: { value: 0 },
+      uShift: { value: new THREE.Vector2() },
       uLift: { value: 0 },
       uHelmetDepthAmt: { value: 0 },
       uShadow: { value: 0 },
@@ -143,7 +143,11 @@ function Scene({ urls, areaRef, full, calm }) {
     const amount = calm ? 0 : DEPTH.intensity;
     u.uTurn.value = DEPTH.turn * amount;
     u.uParallax.value = DEPTH.parallax * amount;
-    u.uShift.value = DEPTH.shift * amount;
+    const stagePerPx = 1206 / side;
+    u.uShift.value.set(
+      m.x * (DEPTH.shiftX ?? DEPTH.shift ?? 0) * stagePerPx * amount,
+      m.y * (DEPTH.shiftY ?? DEPTH.shift ?? 0) * stagePerPx * amount,
+    );
     u.uLift.value = DEPTH.lift * amount;
     u.uHelmetDepthAmt.value = DEPTH.helmetDepth * amount;
     u.uShadow.value = DEPTH.shadow;

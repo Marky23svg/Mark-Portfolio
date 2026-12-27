@@ -16,14 +16,15 @@ export const fragmentShader = `
   uniform float uTime;
   uniform float uHover;
   uniform float uFull;
-  uniform float uTurn, uParallax, uShift, uLift, uHelmetDepthAmt, uShadow;
+  uniform float uTurn, uParallax, uLift, uHelmetDepthAmt, uShadow;
+  uniform vec2 uShift;
   varying vec2 vUv;
 
   // Depth value of the face: it stays put while nearer and farther areas move around it
   const float FACE_DEPTH = 0.55;
   const float HELMET_FRONT = 0.8;
 
-  const vec4 HELMET = vec4(286.5, 162.0, 651.0, 664.0);
+ const vec4 HELMET = vec4(260.0, 155.5, 684.0, 697.0);
 
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -80,7 +81,7 @@ export const fragmentShader = `
     vec2 q = (px - origin) / side * 1206.0;
 
     vec2 world = perspective(q);
-    vec2 subject = uPointer * uShift;
+    vec2 subject = uShift;
 
     // Portrait (premultiplied alpha over white). The bottom row is extended,
     // so the jacket never lifts off the edge of the screen.

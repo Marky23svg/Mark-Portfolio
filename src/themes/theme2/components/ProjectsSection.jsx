@@ -9,8 +9,38 @@ import Proj2 from "../../../assets/proj2.png";
 import Proj3 from "../../../assets/proj3.png";
 import Proj4 from "../../../assets/proj4.webp";
 import Proj5 from "../../../assets/proj5.png";
+import Attendify from "../../theme3/assets/Attendify-logo.png";
+import FacultySys from "../../theme3/assets/FacultySys.jpg";
+import Eguide from "../../theme3/assets/EguideLogo.jpg";
 
 const projects = [
+  {
+    id: 6,
+    image: FacultySys,
+    title: "Faculty Consult",
+    description: "A web system that digitizes student-faculty consultations appointment requests, scheduling, and tracking—with role-based access.",
+    year: "2026",
+    stack: ["MongoDB", "Express", "React", "Node.js", "Tailwind", "Socket.IO"],
+    link: "https://faculty-consultation-system-murex.vercel.app/login",
+  },
+  {
+    id: 7,
+    image: Attendify,
+    title: "Attendify",
+    description: "Attendance tracking mobile app for company employees, with selfie and location verification on time in/out.",
+    year: "2026",
+    stack: ["Expo", "React Native", "Tailwind", "Supabase"],
+    link: "https://attendify-download.vercel.app/",
+  },
+  {
+    id: 8,
+    image: Eguide,
+    title: "E-Guide",
+    description: "A centralized web platform that guides students through various school processes with step-by-step procedures, requirements, and instructions in one accessible system.",
+    year: "2026",
+    stack: ["MongoDB", "Express", "React", "Node.js", "Tailwind"],
+    link: "https://e-guide-fullstack-cjdmrk.vercel.app/",
+  },
   {
     id: 1,
     image: Proj1,
@@ -71,7 +101,7 @@ export default function ProjectsSection() {
       <TopographicBackdrop className="text-black dark:text-white" opacity={0.05} />
 
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
-        <EditorialHeader index="03" label="Projects" meta="Selected Work / 01—05" />
+        <EditorialHeader index="03" label="Projects" meta="Selected Work / 01—08" />
 
         <div className="grid flex-1 grid-cols-1 items-center gap-6 py-6 md:grid-cols-12 md:gap-10">
           <div
