@@ -157,7 +157,7 @@ function Scene({ urls, areaRef, full, calm }) {
   return (
     <mesh frustumCulled={false}>
       <planeGeometry args={[1, 1]} />
-      <shaderMaterial ref={material} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} />
+      <shaderMaterial ref={material} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent />
     </mesh>
   );
 }
@@ -194,10 +194,9 @@ export default function HeroStage({ urls, areaRef, full, fallbackSrc, className 
       <Canvas
         flat
         dpr={[1, 1.5]}
-        gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
+        gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         frameloop={!visible ? "never" : calm ? "demand" : "always"}
       >
-        <color attach="background" args={["#ffffff"]} />
         <Suspense fallback={null}>
           <Scene urls={urls} areaRef={areaRef} full={full} calm={calm} />
         </Suspense>

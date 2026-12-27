@@ -83,7 +83,7 @@ export const fragmentShader = `
     vec2 world = perspective(q);
     vec2 subject = uShift;
 
-    // Portrait (premultiplied alpha over white). The bottom row is extended,
+    // Portrait (premultiplied alpha). The bottom row is extended,
     // so the jacket never lifts off the edge of the screen.
     vec2 pUv = (world - subject + vec2(2.0 * 1206.0 / side, 0.0)) / 1206.0;
     pUv.y = min(pUv.y, 0.998);
@@ -94,7 +94,9 @@ export const fragmentShader = `
     // Soft shadow on the backdrop moves against the camera, separating the layers
     vec2 behind = pUv + uPointer * vec2(0.02, 0.014) - vec2(0.0, 0.008);
     float shadow = texture2D(uPortrait, clamp(behind, 0.001, 0.999), 5.0).a * inside(behind);
-    vec3 col = vec3(1.0 - shadow * uShadow) * (1.0 - face.a) + face.rgb;
+    float shadowA = shadow * uShadow * (1.0 - face.a);
+    vec4 acc = vec4(0.0, 0.0, 0.0, shadowA);
+    acc = acc * (1.0 - face.a) + face;
 
     // Helmet layers follow the head, then lift a little in front of it
     vec2 shift = subject + uPointer * uLift + uFloat;
@@ -119,13 +121,14 @@ export const fragmentShader = `
     float band = 1.0 - smoothstep(0.08, 0.3, abs(y - centre));
     float near = 1.0 - smoothstep(80.0, 300.0, length(q - uDots[0].xy));
     float strength = clamp(0.28 + 0.72 * max(band, near * uHover), 0.0, 1.0);
-    col = mix(col, vec3(0.32), line * strength * (1.0 - reveal));
+    vec4 outline = vec4(vec3(0.32), line * strength * (1.0 - reveal));
+    acc = acc * (1.0 - outline.a) + vec4(outline.rgb * outline.a, outline.a);
 
     // Colour helmet
     vec2 hd = warpHelmet(uHelmetDepth, local);
     vec4 helmet = texture2D(uHelmet, clamp(hd, 0.0, 1.0)) * inside(local) * reveal;
-    col = col * (1.0 - helmet.a) + helmet.rgb;
+    acc = acc * (1.0 - helmet.a) + helmet;
 
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = acc;
   }
 `;

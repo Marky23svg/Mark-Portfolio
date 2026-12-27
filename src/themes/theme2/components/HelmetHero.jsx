@@ -6,6 +6,7 @@ import helmetDepth from "../assets/MarkHelmet-depth-grayscale-1242x1266.png";
 import helmetOutline from "../assets/MarkHelmet-Outline.png";
 import outlineDepth from "../assets/MarkHelmet-Outline-depth-grayscale-1242x1266.png";
 import HeroStage from "./HeroStage.jsx";
+import TopographyBackground from "./TopographyBackground.jsx";
 
 // Order matters: each image is followed by its depth map
 const urls = [portrait, portraitDepth, helmet, helmetDepth, helmetOutline, outlineDepth];
@@ -17,15 +18,21 @@ export default function HelmetHero({ className = "" }) {
   return (
     <div
       ref={areaRef}
-      className={`relative h-[100svh] min-h-[600px] overflow-hidden bg-white touch-pan-y ${className}`}
+      className={`relative h-[100svh] min-h-[600px] overflow-hidden bg-[#ffffff] touch-pan-y ${className}`}
     >
+      <TopographyBackground
+        interactive={true}
+        lineColor="#E5E5E3"
+        className="absolute inset-0 text-[#d4d4d4]"
+      />
+
       {/* Portrait, outline and helmet, drawn in one canvas */}
       <HeroStage
         urls={urls}
         areaRef={areaRef}
         full={full}
         fallbackSrc={portrait}
-        className="absolute left-1/2 top-0 h-full w-[190%] max-w-none -translate-x-1/2 sm:w-full"
+        className="pointer-events-none absolute left-1/2 top-0 h-full w-[190%] max-w-none -translate-x-1/2 sm:w-full"
       />
 
       {/* Name */}
