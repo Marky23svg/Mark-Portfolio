@@ -1,6 +1,5 @@
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
 import EditorialHeader from "./EditorialHeader.jsx";
-import TopographicBackdrop from "./TopographicBackdrop.jsx";
 import Reveal from "./Reveal.jsx";
 
 const socials = [
@@ -15,8 +14,6 @@ export default function ContactSection() {
       id="contact"
       className="theme2-page relative bg-[#0A0A0A] font-geist text-white dark:bg-black"
     >
-      <TopographicBackdrop className="text-white" opacity={0.08} />
-
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-8 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="08" label="Contact" meta="Open for Opportunities" dark />
 

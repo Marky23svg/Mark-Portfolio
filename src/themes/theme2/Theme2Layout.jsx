@@ -11,6 +11,7 @@ const navItems = [
     { label: "About Me", to: "/theme2#about" },
     { label: "Projects", to: "/theme2/projects" },
     { label: "Certifications", to: "/theme2#certifications" },
+    { label: "On / Off Track", to: "/theme2#on-off-track" },
     { label: "Contact", to: "/theme2#contact" },
 ];
 

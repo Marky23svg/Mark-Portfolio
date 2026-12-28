@@ -39,7 +39,6 @@ function ChatGptIcon({ className }) {
 }
 
 import EditorialHeader from "./EditorialHeader.jsx";
-import TopographicBackdrop from "./TopographicBackdrop.jsx";
 import Reveal from "./Reveal.jsx";
 import TechCarousel from "../../../components/TechCarousel.jsx";
 
@@ -92,8 +91,6 @@ export default function SkillsSection() {
       id="skills"
       className="theme2-page relative bg-[#F4F2ED] font-geist text-black dark:bg-[#141414] dark:text-white"
     >
-      <TopographicBackdrop className="text-black dark:text-white" opacity={0.07} />
-
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-8 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="04" label="Tech Stack" meta="Tools & Technologies" />
 

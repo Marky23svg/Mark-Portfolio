@@ -1,6 +1,5 @@
 import { useState } from "react";
 import EditorialHeader from "./EditorialHeader.jsx";
-import TopographicBackdrop from "./TopographicBackdrop.jsx";
 import Reveal from "./Reveal.jsx";
 import IPhone17ProMaxMockup from "./IPhone17ProMaxMockup.jsx";
 import V2gif from "../assets/v2gif.gif";
@@ -21,8 +20,6 @@ export default function AboutSection() {
       id="about"
       className="theme2-page relative bg-[#F4F2ED] font-geist text-black dark:bg-[#141414] dark:text-white"
     >
-      <TopographicBackdrop className="text-black dark:text-white" opacity={0.07} />
-
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="01" label="About" meta="Profile / 001" />
 

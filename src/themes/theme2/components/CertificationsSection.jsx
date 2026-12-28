@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import EditorialHeader from "./EditorialHeader.jsx";
-import TopographicBackdrop from "./TopographicBackdrop.jsx";
 import Reveal from "./Reveal.jsx";
 import Cert1 from "../../../assets/cert1.webp";
 import Cert2 from "../../../assets/cert2.webp";
@@ -33,10 +32,8 @@ export default function CertificationsSection({ onPreview }) {
       id="certifications"
       className="theme2-page relative bg-[#161616] font-geist text-white dark:bg-[#0a0a0a]"
     >
-      <TopographicBackdrop className="text-white" opacity={0.06} />
-
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
-        <EditorialHeader index="06" label="Certifications" meta="Credentials / 01—07" dark />
+        <EditorialHeader index="05" label="Certifications" meta="Credentials / 01—07" dark />
 
         <div className="flex flex-1 flex-col justify-center py-6">
           <Reveal delay={0.05}>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import EditorialHeader from "./EditorialHeader.jsx";
-import TopographicBackdrop from "./TopographicBackdrop.jsx";
 import Reveal from "./Reveal.jsx";
 
 const experience = [
@@ -71,8 +70,6 @@ export default function ExperienceSection() {
       id="experience"
       className="theme2-page relative bg-[#161616] font-geist text-white dark:bg-[#0a0a0a]"
     >
-      <TopographicBackdrop className="text-white" opacity={0.06} />
-
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="02" label="Experience" meta="Track Record / 2023—2026" dark />
 

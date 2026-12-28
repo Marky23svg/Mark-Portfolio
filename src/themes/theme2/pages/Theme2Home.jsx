@@ -7,8 +7,8 @@ import AboutSection from "../components/AboutSection.jsx";
 import ExperienceSection from "../components/ExperienceSection.jsx";
 import ProjectsSection from "../components/ProjectsSection.jsx";
 import SkillsSection from "../components/SkillsSection.jsx";
-import EducationSection from "../components/EducationSection.jsx";
 import CertificationsSection from "../components/CertificationsSection.jsx";
+import OnOffTrackSection from "../components/OnOffTrackSection.jsx";
 import GraphicSection from "../components/GraphicSection.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import "../theme2.css";
@@ -27,6 +27,7 @@ export default function Theme2Home() {
   const reducedMotion = useReducedMotion();
   const [selectedImage, setSelectedImage] = useState(null);
   const stackRef = useRef(null);
+  const graphicSpacerRef = useRef(null);
 
   useEffect(() => {
     const stack = stackRef.current;
@@ -39,9 +40,25 @@ export default function Theme2Home() {
       raf = 0;
       const active = sticky.matches && !reducedMotion;
       const top = stack.getBoundingClientRect().top + window.scrollY;
+      const extra = graphicSpacerRef.current?.offsetHeight || 0;
       const h = pages[0]?.offsetHeight || window.innerHeight;
-      pages.forEach((page, i) => {
-        const p = active ? Math.max(0, Math.min(1, (window.scrollY - (top + i * h)) / h)) : 0;
+      const layout = [];
+      let flowTop = top;
+
+      for (const el of stack.children) {
+        layout.push({
+          page: el.classList.contains("theme2-page") ? el : null,
+          top: flowTop,
+          pinExtra: el.id === "graphic" ? extra : 0,
+        });
+        flowTop += el.offsetHeight;
+      }
+
+      layout.forEach(({ page, top: pageTop, pinExtra }) => {
+        if (!page) return;
+        const p = active
+          ? Math.max(0, Math.min(1, (window.scrollY - (pageTop + pinExtra)) / h))
+          : 0;
         page.style.setProperty("--recede", p.toFixed(4));
         page.classList.toggle("theme2-page--recede", p > 0.001);
       });
@@ -106,9 +123,10 @@ export default function Theme2Home() {
       <ExperienceSection />
       <ProjectsSection />
       <SkillsSection />
-      <EducationSection />
       <CertificationsSection onPreview={setSelectedImage} />
+      <OnOffTrackSection />
       <GraphicSection onPreview={setSelectedImage} />
+      <div ref={graphicSpacerRef} aria-hidden="true" className="theme2-graphic-spacer" />
       <ContactSection />
 
       {selectedImage &&

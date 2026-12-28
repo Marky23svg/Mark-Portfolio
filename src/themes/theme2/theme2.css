@@ -1,3 +1,14 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-anton: "Anton", sans-serif;
+}
+
+/* Main Theme 2 layout */
+
 .relative.overflow-hidden:has(.theme2-stack) {
   overflow: clip;
 }
@@ -18,6 +29,10 @@
 .theme2-stack > .theme2-page:nth-child(7) { z-index: 7; }
 .theme2-stack > .theme2-page:nth-child(8) { z-index: 8; }
 .theme2-stack > .theme2-page:nth-child(9) { z-index: 9; }
+.theme2-stack > .theme2-page:nth-child(10) { z-index: 10; }
+
+
+/* Tablet first section */
 
 @media (min-width: 640px) and (max-width: 767px) {
   .theme2-stack > .theme2-page:first-child {
@@ -28,6 +43,9 @@
     overflow: hidden;
   }
 }
+
+
+/* Desktop sticky sections */
 
 @media (min-width: 768px) and (min-height: 700px) {
   .theme2-stack > .theme2-page {
@@ -60,7 +78,7 @@
     gap: 1rem !important;
   }
 
-  .theme2-stack > .theme2-page:not(:first-child) .sm\:py-5 {
+  .theme2-stack > .theme2-page:not(:first-child) .sm\\:py-5 {
     padding-top: 0.75rem !important;
     padding-bottom: 0.75rem !important;
   }
@@ -69,7 +87,7 @@
     margin-top: 1rem !important;
   }
 
-  .theme2-stack > .theme2-page:not(:first-child) .lg\:scale-100 {
+  .theme2-stack > .theme2-page:not(:first-child) .lg\\:scale-100 {
     transform: scale(0.82) !important;
   }
 
@@ -80,6 +98,9 @@
   }
 }
 
+
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   .theme2-stack > .theme2-page {
     position: relative !important;
@@ -89,14 +110,45 @@
   }
 }
 
+
+/* Graphic section */
+
 .theme2-rail {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
+.theme2-graphic-viewport {
+  overflow-x: auto;
+}
+
+.theme2-graphic-spacer {
+  height: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .theme2-graphic-viewport {
+    overflow: hidden;
+  }
+
+  .theme2-graphic-track {
+    will-change: transform;
+  }
+}
+
+@media (max-width: 767px), (max-height: 699px), (prefers-reduced-motion: reduce) {
+  .theme2-graphic-spacer {
+    height: 0 !important;
+  }
+}
+
 .theme2-rail::-webkit-scrollbar {
   display: none;
 }
+
+
+/* Scrollbars */
 
 .theme2-stack {
   scrollbar-width: thin;
@@ -132,4 +184,320 @@ html:has(.theme2-stack)::-webkit-scrollbar-track {
 html:has(.theme2-stack)::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.15);
   border-radius: 999px;
+}
+
+
+/* =========================================
+   ON TRACK / OFF TRACK
+========================================= */
+
+.theme2-stack > .theme2-page.theme2-onoff {
+  overflow-x: clip !important;
+}
+
+.theme2-onoff {
+  --onoff-img-h: clamp(185px, 60vw, 280px);
+  background-color: #F4F2ED;
+  color: #111111;
+  padding-bottom: clamp(190px, 62vw, 290px);
+}
+
+
+/* Topography */
+
+.theme2-onoff > [data-slot="topography-background"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.theme2-onoff-top,
+.theme2-onoff-stage,
+.theme2-onoff-bottom,
+.theme2-onoff-columns,
+.theme2-onoff-columns > *,
+.theme2-onoff-col {
+  background-color: transparent;
+}
+
+.theme2-onoff-top,
+.theme2-onoff-stage,
+.theme2-onoff-bottom {
+  pointer-events: none;
+}
+
+
+/* Main stage */
+
+.theme2-onoff-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 66vw, 300px);
+  flex: 1 1 auto;
+  margin: 0;
+  isolation: isolate;
+}
+
+
+/* Main heading */
+
+.theme2-stack > .theme2-page.theme2-onoff .theme2-onoff-heading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #111111;
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 12vw, 58px) !important;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+.theme2-onoff-line {
+  transform: translate3d(var(--onoff-text-left-x, 0px), 0, 0);
+}
+
+.theme2-onoff-line--offset {
+  transform: translate3d(
+    calc(var(--onoff-text-right-x, 0px) + 0.05em),
+    0,
+    0
+  );
+}
+
+
+/* Script name */
+
+.theme2-onoff-script {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 30;
+  transform: translate(-50%, -50%) rotate(-11deg);
+  opacity: var(--onoff-script-opacity, 1);
+  font-family: "Yellowtail", cursive;
+  font-size: clamp(40px, 11.5vw, 54px);
+  line-height: 1;
+  color: #C8FF00;
+  white-space: nowrap;
+  text-shadow: 2.5px 2.5px 0 #111111;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* Images */
+
+.theme2-onoff-helmet,
+.theme2-onoff-offtrack {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.theme2-onoff-helmet {
+  left: 0;
+  z-index: 10;
+  height: var(--onoff-img-h);
+  object-position: left bottom;
+  transform: translate3d(
+    calc(var(--onoff-img-left-x, 0px) - 170px),
+    0,
+    0
+  );
+}
+
+.theme2-onoff-offtrack {
+  right: 0;
+  z-index: 15;
+  height: var(--onoff-img-h);
+  object-position: right bottom;
+  transform: translate3d(
+    calc(var(--onoff-img-right-x, 0px) + 130px),
+    0,
+    0
+  );
+}
+
+
+/* Animation optimization */
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme2-onoff-helmet,
+  .theme2-onoff-offtrack,
+  .theme2-onoff-line {
+    will-change: transform;
+  }
+
+  .theme2-onoff-script {
+    will-change: opacity;
+  }
+}
+
+
+/* Reduced motion adjustments */
+
+@media (prefers-reduced-motion: reduce) {
+  .theme2-onoff-helmet,
+  .theme2-onoff-offtrack,
+  .theme2-onoff-line {
+    transform: none !important;
+  }
+
+  .theme2-onoff-line--offset {
+    transform: translateX(0.05em) !important;
+  }
+
+  .theme2-onoff-script {
+    opacity: 1 !important;
+  }
+}
+
+
+/* Bottom content */
+
+.theme2-onoff-bottom {
+  padding-bottom: 0.75rem;
+}
+
+.theme2-onoff-columns {
+  row-gap: 1.5rem;
+  column-gap: 2rem;
+}
+
+.theme2-onoff-col {
+  padding-top: 0.875rem;
+}
+
+
+/* Column headings */
+
+.theme2-onoff-col-title {
+  margin: 0;
+  color: #111111;
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, 3vw, 28px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+
+/* Description text */
+
+.theme2-onoff-col-desc {
+  margin: 0.625rem 0 0;
+  max-width: 26rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(17, 17, 17, 0.68);
+}
+
+
+/* Buttons */
+
+.theme2-onoff-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: 0.875rem;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 640px) {
+  .theme2-onoff {
+    --onoff-img-h: clamp(215px, min(44vw, 33svh), 370px);
+    padding-bottom: clamp(220px, min(45vw, 34svh), 380px);
+  }
+
+  .theme2-stack > .theme2-page.theme2-onoff .theme2-onoff-heading {
+    top: 46%;
+    font-size: clamp(60px, min(11vw, 11.5svh), 112px) !important;
+  }
+
+  .theme2-onoff-script {
+    top: 44%;
+    font-size: clamp(44px, 6.5vw, 68px);
+    text-shadow: 3px 3px 0 #111111;
+  }
+
+  .theme2-onoff-bottom {
+    padding-bottom: 0.5rem;
+  }
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 1024px) {
+  .theme2-onoff {
+    --onoff-img-h: clamp(600px, min(92svh, 58vw), 950px);
+  }
+
+  .theme2-onoff-stage {
+    height: clamp(320px, 50svh, 560px);
+  }
+
+  .theme2-stack > .theme2-page.theme2-onoff .theme2-onoff-heading {
+  top: 50%;
+  font-size: clamp(60px, 6vw, 125px) !important;
+  line-height: 0.88;
+}
+.theme2-onoff {
+  padding-top: clamp(35px, 5vh, 65px);
+}
+
+  .theme2-onoff-script {
+  top: 48%;
+  font-size: clamp(48px, 5vw, 90px);
+}
+
+  .theme2-onoff-helmet {
+    left: 0;
+  }
+
+  .theme2-onoff-bottom {
+    padding-left: calc(0.7 * var(--onoff-img-h));
+    padding-right: calc(0.6 * var(--onoff-img-h));
+    padding-bottom: clamp(3.5rem, 8svh, 7rem);
+  }
+
+  .theme2-onoff-columns {
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+  }
+}
+
+
+/* Desktop stage sizing */
+
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .theme2-stack > .theme2-page.theme2-onoff .theme2-onoff-stage {
+    flex: 1 1 0%;
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
 }

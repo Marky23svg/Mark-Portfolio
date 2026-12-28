@@ -37,9 +37,9 @@ export default function HelmetHero({ className = "" }) {
       />
 
       {/* Name */}
-      <h1 className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-[25%] sm:bottom-[30%] lg:bottom-[55%] z-10 text-center sm:text-left sm:left-8 sm:inset-x-auto md:left-12 font-montserrat font-black uppercase leading-[0.82] tracking-[-0.02em] text-neutral-800 text-[clamp(42px,10vw,100px)] lg:text-[clamp(42px,5vw,72px)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.08)]">
-        Mark Justin <br></br> Canuel
-      </h1>
+      <h1 className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-[25%] sm:bottom-[30%] lg:bottom-[55%] z-10 text-center sm:text-left sm:left-8 sm:inset-x-auto md:left-12 font-anton font-normal uppercase leading-[0.95] tracking-[-0.02em] text-neutral-950 text-[clamp(36px,6.5vw,85px)] lg:text-[clamp(36px,4.5vw,70px)] drop-shadow-[0_2px_24px_rgba(0,0,0,0.08)]">
+  Mark Justin <br /> Canuel
+</h1>
 
       {/* Next Race Card */}
 <div className="hidden sm:block absolute left-4 bottom-20 z-30 pointer-events-none sm:left-6 sm:bottom-6 md:left-8 md:bottom-8">

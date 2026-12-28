@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import EditorialHeader from "./EditorialHeader.jsx";
-import TopographicBackdrop from "./TopographicBackdrop.jsx";
 import Reveal from "./Reveal.jsx";
 import MacBookProMockup from "./MacBookProMockup.jsx";
 import Proj1 from "../../../assets/proj1.png";
@@ -98,8 +97,6 @@ export default function ProjectsSection() {
       id="projects"
       className="theme2-page relative bg-white font-geist text-black dark:bg-[#111111] dark:text-white"
     >
-      <TopographicBackdrop className="text-black dark:text-white" opacity={0.05} />
-
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="03" label="Projects" meta="Selected Work / 01—08" />
 
