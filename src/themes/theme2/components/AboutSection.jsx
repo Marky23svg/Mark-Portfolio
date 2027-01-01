@@ -18,30 +18,30 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="theme2-page relative bg-[#F4F2ED] font-geist text-black dark:bg-[#141414] dark:text-white"
+      className="theme2-page relative bg-neutral-900 font-geist text-white"
     >
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
-        <EditorialHeader index="01" label="About" meta="Profile / 001" />
+        <EditorialHeader index="01" label="About" meta="Profile / 001" dark />
 
         <div className="grid flex-1 grid-cols-1 items-center gap-8 py-8 md:grid-cols-12 md:gap-10 md:py-6">
           <div className="md:col-span-7">
             <Reveal delay={0.05}>
-              <p className="mb-4 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-black/50 dark:text-white/50">
+              <p className="mb-4 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/50">
                 Software Engineer &amp; Frontend Developer
               </p>
             </Reveal>
 
             <Reveal delay={0.12}>
-              <h2 className="font-montserrat text-[clamp(46px,8vw,124px)] font-black uppercase leading-[0.84] tracking-[-0.06em]">
+              <h2 className="font-montserrat text-[clamp(46px,8vw,124px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
                 Built with
                 <br />
-                intent<span className="text-[#ECB121]">.</span>
+                intent<span className="text-[#FFED17]">.</span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="mt-6 max-w-xl text-sm leading-relaxed text-black/70 dark:text-white/70 sm:text-base">
-                I am <strong className="font-semibold text-black dark:text-white">Mark Justin Canuel</strong>,
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+                I am <strong className="font-semibold text-white">Mark Justin Canuel</strong>,
                 an aspiring Software Engineer and a 4th year Bachelor of Science in Information Technology
                 student. I specialize in frontend development, building clean, responsive, and user-friendly
                 interfaces, while also exploring backend technologies to understand full-stack integration.
@@ -51,10 +51,10 @@ export default function AboutSection() {
             </Reveal>
 
             <Reveal delay={0.28}>
-              <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#ECB121] pt-5 sm:grid-cols-4">
+              <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#FFED17] pt-5 sm:grid-cols-4">
                 {details.map((detail) => (
                   <div key={detail.label}>
-                    <p className="font-geist text-[9px] font-bold uppercase tracking-[0.2em] text-black/45 dark:text-white/45">
+                    <p className="font-geist text-[9px] font-bold uppercase tracking-[0.2em] text-white/45">
                       {detail.label}
                     </p>
                     <p className="mt-1.5 font-geist text-xs font-bold uppercase tracking-[0.02em] sm:text-sm">
@@ -79,13 +79,11 @@ export default function AboutSection() {
                 />
               </div>
             </Reveal>
-            <p className="mt-2 font-geist text-[9px] font-bold uppercase tracking-[0.22em] text-black/40 dark:text-white/40">
-              Hover portrait to animate
-            </p>
+            
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-black/15 pt-3 font-geist text-[9px] font-semibold uppercase tracking-[0.2em] text-black/40 dark:border-white/15 dark:text-white/40">
+        <div className="flex items-center justify-between border-t border-white/15 pt-3 font-geist text-[9px] font-semibold uppercase tracking-[0.2em] text-white/40">
           <span>Mark Justin Canuel</span>
           <span>Scroll to continue ↓</span>
         </div>

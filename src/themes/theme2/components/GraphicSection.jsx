@@ -90,20 +90,20 @@ export default function GraphicSection({ onPreview }) {
     <section
       id="graphic"
       ref={sectionRef}
-      className="theme2-page relative bg-[#F4F2ED] font-geist text-black dark:bg-[#141414] dark:text-white"
+      className="theme2-page relative bg-neutral-900 font-geist text-white"
     >
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
-        <EditorialHeader index="07" label="Graphic Design" meta="Visual Studies / 01—10" />
+        <EditorialHeader index="07" label="Graphic Design" meta="Visual Studies / 01—10" dark />
 
         <div className="flex flex-1 flex-col justify-center py-6">
           <Reveal delay={0.05}>
-            <p className="mb-3 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-black/45 dark:text-white/45">
+            <p className="mb-3 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
               Photoshop &amp; Visual Composition
             </p>
-            <h2 className="font-montserrat text-[clamp(44px,7vw,110px)] font-black uppercase leading-[0.84] tracking-[-0.06em]">
+            <h2 className="font-montserrat text-[clamp(44px,7vw,110px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
               Graphic
               <br />
-              Design<span className="text-black/30 dark:text-white/30">.</span>
+              Design<span className="text-white/30">.</span>
             </h2>
           </Reveal>
 
@@ -119,7 +119,7 @@ export default function GraphicSection({ onPreview }) {
                     type="button"
                     onClick={() => onPreview(image)}
                     aria-label={`Preview graphic ${index + 1}`}
-                    className="group relative w-[210px] shrink-0 snap-start cursor-pointer overflow-hidden border border-black/15 text-left dark:border-white/15 sm:w-[240px]"
+                    className="group relative w-[210px] shrink-0 snap-start cursor-pointer overflow-hidden border border-white/15 text-left sm:w-[240px]"
                   >
                     <div className="aspect-[3/4] overflow-hidden">
                       <img
@@ -142,7 +142,7 @@ export default function GraphicSection({ onPreview }) {
           </Reveal>
         </div>
 
-        <div className="flex items-center justify-between border-t border-black/15 pt-3 font-geist text-[9px] font-semibold uppercase tracking-[0.2em] text-black/40 dark:border-white/15 dark:text-white/40">
+        <div className="flex items-center justify-between border-t border-white/15 pt-3 font-geist text-[9px] font-semibold uppercase tracking-[0.2em] text-white/40">
           <span>Selected works · 2023—2026</span>
           <span>10 Pieces</span>
         </div>

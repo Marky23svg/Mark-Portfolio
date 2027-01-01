@@ -1,22 +1,16 @@
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import EditorialHeader from "./EditorialHeader.jsx";
 import Reveal from "./Reveal.jsx";
-import MacBookProMockup from "./MacBookProMockup.jsx";
-import Proj1 from "../../../assets/proj1.png";
-import Proj2 from "../../../assets/proj2.png";
-import Proj3 from "../../../assets/proj3.png";
-import Proj4 from "../../../assets/proj4.webp";
-import Proj5 from "../../../assets/proj5.png";
-import Attendify from "../../theme3/assets/Attendify-logo.png";
-import FacultySys from "../../theme3/assets/FacultySys.jpg";
-import Eguide from "../../theme3/assets/EguideLogo.jpg";
+import TopographyBackground from "./TopographyBackground.jsx";
+import "../theme2.css";
 
 const projects = [
   {
     id: 6,
-    image: FacultySys,
     title: "Faculty Consult",
+    category: "Web System",
     description: "A web system that digitizes student-faculty consultations appointment requests, scheduling, and tracking—with role-based access.",
     year: "2026",
     stack: ["MongoDB", "Express", "React", "Node.js", "Tailwind", "Socket.IO"],
@@ -24,8 +18,8 @@ const projects = [
   },
   {
     id: 7,
-    image: Attendify,
     title: "Attendify",
+    category: "Mobile App",
     description: "Attendance tracking mobile app for company employees, with selfie and location verification on time in/out.",
     year: "2026",
     stack: ["Expo", "React Native", "Tailwind", "Supabase"],
@@ -33,8 +27,8 @@ const projects = [
   },
   {
     id: 8,
-    image: Eguide,
     title: "E-Guide",
+    category: "Web Platform",
     description: "A centralized web platform that guides students through various school processes with step-by-step procedures, requirements, and instructions in one accessible system.",
     year: "2026",
     stack: ["MongoDB", "Express", "React", "Node.js", "Tailwind"],
@@ -42,8 +36,8 @@ const projects = [
   },
   {
     id: 1,
-    image: Proj1,
     title: "eGuide ICCT Mini Capstone Frontend",
+    category: "Web Frontend",
     description: "School and documents guide system",
     year: "2026",
     stack: ["React", "Tailwind CSS", "JavaScript"],
@@ -51,8 +45,8 @@ const projects = [
   },
   {
     id: 2,
-    image: Proj2,
     title: "Travel Booking Website",
+    category: "Booking Website",
     description: "Booking website frontend",
     year: "2025",
     stack: ["React", "Tailwind CSS", "JavaScript"],
@@ -60,8 +54,8 @@ const projects = [
   },
   {
     id: 3,
-    image: Proj3,
     title: "WattsUp",
+    category: "Web Application",
     description: "EV Charging Station Locator",
     year: "2025",
     stack: ["React", "Tailwind CSS", "JavaScript"],
@@ -69,8 +63,8 @@ const projects = [
   },
   {
     id: 4,
-    image: Proj4,
     title: "GoGreen",
+    category: "Web Application",
     description: "Eco-friendly travel planner w/ Budget Tracker",
     year: "2025",
     stack: ["React", "Tailwind CSS", "JavaScript"],
@@ -78,8 +72,8 @@ const projects = [
   },
   {
     id: 5,
-    image: Proj5,
     title: "eGuide ICCT Web App",
+    category: "Web Application",
     description: "School and documents guide system",
     year: "2026",
     stack: ["React", "Express", "Node.js", "MongoDB"],
@@ -88,101 +82,178 @@ const projects = [
 ];
 
 export default function ProjectsSection() {
-  const [active, setActive] = useState(0);
-  const current = projects[active];
-  const reversed = active % 2 === 1;
+  const reducedMotion = useReducedMotion();
+  const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!section || !viewport || !track) return undefined;
+
+    const spacer =
+      section.nextElementSibling?.classList.contains("theme2-projects-spacer")
+        ? section.nextElementSibling
+        : null;
+    const inStack = Boolean(section.closest(".theme2-stack"));
+    const sticky = window.matchMedia("(min-width: 768px) and (min-height: 700px)");
+    let raf = 0;
+    let lastTranslate = null;
+
+    const update = () => {
+      raf = 0;
+      const active = inStack && Boolean(spacer) && sticky.matches && !reducedMotion;
+      const maxTranslate = Math.max(0, track.offsetWidth - viewport.clientWidth);
+      const distance = active ? maxTranslate : 0;
+
+      if (spacer) {
+        const nextHeight = `${distance}px`;
+        if (spacer.style.height !== nextHeight) spacer.style.height = nextHeight;
+      }
+
+      if (!active) {
+        lastTranslate = null;
+        track.style.transform = "";
+        section.style.setProperty("--projects-progress", "1");
+        return;
+      }
+
+      if (viewport.scrollLeft !== 0) viewport.scrollLeft = 0;
+
+      const pinStart =
+        spacer.getBoundingClientRect().top + window.scrollY - section.offsetHeight;
+      const progress =
+        distance > 0
+          ? Math.max(0, Math.min(1, (window.scrollY - pinStart) / distance))
+          : 1;
+      const nextTranslate = (-progress * maxTranslate).toFixed(2);
+
+      if (nextTranslate !== lastTranslate) {
+        track.style.transform = `translate3d(${nextTranslate}px, 0, 0)`;
+        lastTranslate = nextTranslate;
+      }
+      section.style.setProperty("--projects-progress", progress.toFixed(4));
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    sticky.addEventListener("change", schedule);
+
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    observer?.observe(viewport);
+    observer?.observe(track);
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      sticky.removeEventListener("change", schedule);
+      observer?.disconnect();
+      track.style.transform = "";
+      section.style.removeProperty("--projects-progress");
+      if (spacer) spacer.style.height = "";
+    };
+  }, [reducedMotion]);
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
-      className="theme2-page relative bg-white font-geist text-black dark:bg-[#111111] dark:text-white"
+      className="theme2-page theme2-projects relative font-geist"
     >
-      <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
-        <EditorialHeader index="03" label="Projects" meta="Selected Work / 01—08" />
+      <TopographyBackground
+        interactive={false}
+        lineColor="#D8D8D4"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      />
 
-        <div className="grid flex-1 grid-cols-1 items-center gap-6 py-6 md:grid-cols-12 md:gap-10">
-          <div
-            className={`flex items-center justify-center md:col-span-7 ${
-              reversed ? "md:order-2" : "md:order-1"
-            }`}
-          >
-            <div className="w-full origin-center scale-[0.72] sm:scale-90 lg:scale-100">
-              <MacBookProMockup src={current.image} title={current.title} />
-            </div>
-          </div>
+      <div className="theme2-projects-inner">
+        <div className="theme2-projects-eyebrow">
+          <EditorialHeader index="03" label="Projects" meta="Selected Work / 01—08" />
+        </div>
 
-          <div
-            className={`flex flex-col justify-center md:col-span-5 ${
-              reversed ? "md:order-1 md:items-end md:text-right" : "md:order-2"
-            }`}
-          >
-            <Reveal key={current.id} delay={0.05} direction={reversed ? "right" : "left"}>
-              <div className="flex items-center gap-3 font-geist text-[10px] font-bold uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
-                <span>{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-                <span className="h-px w-8 bg-[#ECB121]" />
-                <span>{current.year}</span>
-              </div>
+        <div className="theme2-projects-header">
+          <h2 className="theme2-projects-heading font-montserrat text-[clamp(46px,8vw,120px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
+            RECENT
+            <br />
+            PROJECTS.
+          </h2>
+          
+        </div>
 
-              <h2 className="mt-4 font-montserrat text-[clamp(32px,4.6vw,72px)] font-black uppercase leading-[0.9] tracking-[-0.05em]">
-                {current.title}
-              </h2>
+        <div ref={viewportRef} className="theme2-projects-viewport">
+          <div ref={trackRef} className="theme2-projects-track">
+            {projects.map((project, index) => (
+              <article key={project.id} className="theme2-projects-item">
+                <span aria-hidden="true" className="theme2-projects-mark theme2-projects-mark--left" />
+                <span aria-hidden="true" className="theme2-projects-mark theme2-projects-mark--right" />
+                <span aria-hidden="true" className="theme2-projects-mark theme2-projects-mark--bottom-left" />
+                <span aria-hidden="true" className="theme2-projects-mark theme2-projects-mark--bottom-right" />
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-black/65 dark:text-white/65">
-                {current.description}
-              </p>
+                <Reveal delay={0} direction="none" distance={0}>
+                  <div className="theme2-projects-item-inner">
+                    <div className="theme2-projects-meta-row">
+                      <span className="theme2-projects-num">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="theme2-projects-year">{project.year}</span>
+                    </div>
 
-              <div
-                className={`mt-6 flex flex-wrap gap-2 ${
-                  reversed ? "md:justify-end" : ""
-                }`}
-              >
-                {current.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="border border-black/20 px-2.5 py-1 font-geist text-[9px] font-bold uppercase tracking-[0.16em] text-black/65 dark:border-white/25 dark:text-white/65"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+                    <p className="theme2-projects-cat">
+                      <span aria-hidden="true" className="theme2-projects-cat-mark" />
+                      {project.category}
+                    </p>
 
-              <a
-                href={current.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-8 inline-flex cursor-pointer items-center gap-3 border border-[#ECB121] bg-[#ECB121] px-5 py-3 font-geist text-[10px] font-bold uppercase tracking-[0.2em] text-black transition-colors duration-300 hover:border-black hover:bg-black hover:text-white dark:hover:border-white dark:hover:bg-transparent dark:hover:text-[#ECB121]"
-              >
-                View Project
-                <FaExternalLinkAlt className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </Reveal>
+                    <h3 className="theme2-projects-name">{project.title}</h3>
+                    <p className="theme2-projects-desc">{project.description}</p>
+
+                    <div className="theme2-projects-stack">
+                      {project.stack.map((tech) => (
+                        <span key={tech} className="theme2-projects-tag">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {project.link && (
+                      <div className="theme2-projects-actions">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="theme2-projects-btn"
+                          aria-label={`View ${project.title} (opens in a new tab)`}
+                        >
+                          <span>View Project</span>
+                          <FaExternalLinkAlt className="theme2-projects-btn-icon" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+              </article>
+            ))}
           </div>
         </div>
 
-        <div className="theme2-rail flex items-center gap-2 overflow-x-auto border-t border-black/15 pt-3 dark:border-white/15">
-          {projects.map((project, index) => (
-            <button
-              key={project.id}
-              type="button"
-              onClick={() => setActive(index)}
-              aria-pressed={active === index}
-              className={`group flex shrink-0 cursor-pointer items-center gap-2.5 border px-2.5 py-1.5 transition-colors duration-300 ${
-                active === index
-                  ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
-                  : "border-black/15 text-black/50 hover:border-black/40 hover:text-black dark:border-white/15 dark:text-white/50 dark:hover:border-white/40 dark:hover:text-white"
-              }`}
-            >
-              <span className="font-geist text-[10px] font-bold tracking-[0.14em]">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="hidden max-w-[130px] truncate font-geist text-[10px] font-semibold uppercase tracking-[0.08em] sm:inline">
-                {project.title}
-              </span>
-            </button>
-          ))}
-          <span className="ml-auto hidden shrink-0 font-geist text-[9px] font-semibold uppercase tracking-[0.2em] text-black/35 dark:text-white/35 lg:block">
-            Select a project ↗
-          </span>
+        <div className="theme2-projects-foot">
+          <span className="theme2-projects-foot-note">Selected projects · 2025—2026</span>
+          <div className="theme2-projects-foot-right">
+            <span className="theme2-projects-foot-hint">Scroll to explore</span>
+            <span className="theme2-projects-progress" aria-hidden="true">
+              <span className="theme2-projects-progress-bar" />
+            </span>
+            <span className="theme2-projects-foot-count">01—08</span>
+          </div>
         </div>
       </div>
     </section>

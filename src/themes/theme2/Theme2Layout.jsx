@@ -4,8 +4,8 @@ import { AnimatePresence, motion as Motion, useReducedMotion } from "framer-moti
 import { Outlet, useLocation } from "react-router-dom";
 
 import ThemeSwitcher from "../../components/ThemeSwitcher";
-import ThemeToggle from "../../components/ThemeToggle";
 import { useTransition } from "../../context/TransitionContext";
+import TrackArrowIcon from "./components/TrackArrowIcon.jsx";
 
 const navItems = [
     { label: "About Me", to: "/theme2#about" },
@@ -72,12 +72,12 @@ export default function Theme2Layout() {
 
     return (
         <>
-            <div className="min-h-screen relative bg-white dark:bg-[#111111] transition-colors duration-300">
+            <div className="min-h-screen relative bg-white text-black transition-colors duration-300">
                 {/* Main Navigation */}
                 <nav
                     className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
                         solidNav
-                            ? "bg-white/0 border-black/10 dark:border-white/10"
+                            ? "bg-white/0 border-black/10"
                             : "bg-transparent border-b border-transparent"
                     }`}
                 >
@@ -88,7 +88,7 @@ export default function Theme2Layout() {
                             initial={{ opacity: 0, y: -18 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={navTransition(0.1)}
-                            className="cursor-pointer text-left text-[#ECB121] font-geist font-black uppercase tracking-[-0.055em] leading-[0.84] text-[1.2rem] sm:text-[1.75rem] md:text-[2.2rem] lg:text-[2.6rem] hover:opacity-70 transition-opacity"
+                            className="cursor-pointer text-left text-[#FFED17] font-geist font-black uppercase tracking-[-0.055em] leading-[0.84] text-[1.2rem] sm:text-[1.75rem] md:text-[2.2rem] lg:text-[2.6rem] hover:opacity-70 transition-opacity"
                         >
                             <span className="block">MJC.</span>
                         </Motion.button>
@@ -100,12 +100,10 @@ export default function Theme2Layout() {
                                 initial={{ opacity: 0, y: -12 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={navTransition(0.28)}
-                                className="cursor-pointer group flex items-center gap-1.5 text-[#ECB121] font-geist text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] hover:opacity-60 transition-opacity"
+                                className="cursor-pointer group flex items-center gap-1.5 text-[#FFED17] font-geist text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] hover:opacity-60 transition-opacity"
                             >
                                 MY WORK
-                                <span className="text-xs leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                                    ↗
-                                </span>
+                                <TrackArrowIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </Motion.button>
 
                             <Motion.button
@@ -116,7 +114,7 @@ export default function Theme2Layout() {
                                 initial={{ opacity: 0, y: -12 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={navTransition(0.36)}
-                                className="cursor-pointer group flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-[5px] border-2 border-[#ECB121] bg-transparent text-[#ECB121] transition-colors duration-300 hover:bg-[#ECB121] hover:text-white"
+                                className="cursor-pointer group flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-[5px] border-2 border-[#FFED17] bg-transparent text-[#FFED17] transition-colors duration-300 hover:bg-[#FFED17] hover:text-white"
                             >
                                 <span className="flex flex-col gap-[5px]">
                                     <span className="block h-0.5 w-5 rounded bg-current transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -144,7 +142,7 @@ export default function Theme2Layout() {
                     >
                         {/* Overlay */}
                         <div
-                            className="absolute inset-0 bg-black/30 backdrop-blur-[2px] dark:bg-black/60"
+                            className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
                             onClick={() => setMenuOpen(false)}
                         />
 
@@ -157,11 +155,11 @@ export default function Theme2Layout() {
                                 duration: reducedMotion ? 0 : 0.5,
                                 ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="relative flex h-full w-full max-w-[380px] flex-col border-l border-black/10 bg-white px-7 py-7 transition-colors duration-300 dark:border-white/10 dark:bg-[#111111] sm:px-9"
+                            className="relative flex h-full w-full max-w-[380px] flex-col border-l border-black/10 bg-white px-7 py-7 transition-colors duration-300 sm:px-9"
                         >
                             {/* Header */}
                             <div className="flex items-start justify-between">
-                                <div className="font-geist font-black uppercase tracking-[-0.055em] leading-[0.86] text-2xl text-black transition-colors duration-300 dark:text-white">
+                                <div className="font-geist font-black uppercase tracking-[-0.055em] leading-[0.86] text-2xl text-black transition-colors duration-300">
                                     <span className="block">MARK</span>
                                     <span className="block">JUSTIN CANUEL</span>
                                 </div>
@@ -170,7 +168,7 @@ export default function Theme2Layout() {
                                     type="button"
                                     aria-label="Close menu"
                                     onClick={() => setMenuOpen(false)}
-                                    className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-[3px] border border-black/20 text-black transition-colors duration-300 hover:bg-black hover:text-white dark:border-white/20 dark:text-white dark:hover:bg-white dark:hover:text-black"
+                                    className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-[3px] border border-black/20 text-black transition-colors duration-300 hover:bg-black hover:text-white"
                                 >
                                     <span className="relative block h-4 w-4">
                                         <span className="absolute left-0 top-1/2 h-px w-4 rotate-45 bg-current" />
@@ -180,13 +178,12 @@ export default function Theme2Layout() {
                             </div>
 
                             {/* Appearance / Theme */}
-                            <div className="mt-10 flex items-center justify-between border-y border-black/15 pt-10 pb-20 transition-colors duration-300 dark:border-white/15">
-                                <span className="font-geist text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 transition-colors duration-300 dark:text-white/50">
-                                    Appearance / Theme
+                            <div className="mt-10 flex items-center justify-between border-y border-black/15 pt-10 pb-20 transition-colors duration-300">
+                                <span className="font-geist text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 transition-colors duration-300">
+                                    Theme
                                 </span>
 
-                                <div className="flex items-center gap-3">
-                                    <ThemeToggle />
+                                <div className="theme2-fixed-switcher flex items-center gap-3">
                                     <ThemeSwitcher />
                                 </div>
                             </div>
@@ -201,13 +198,11 @@ export default function Theme2Layout() {
                                         initial={{ opacity: 0, x: 24 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={navTransition(0.12 + index * 0.06)}
-                                        className="cursor-pointer group flex items-center justify-between border-b border-black/15 py-5 text-left font-geist text-xl font-bold uppercase tracking-[-0.03em] text-black transition-colors duration-300 hover:opacity-60 dark:border-white/15 dark:text-white"
+                                        className="cursor-pointer group flex items-center justify-between border-b border-black/15 py-5 text-left font-geist text-xl font-bold uppercase tracking-[-0.03em] text-black transition-colors duration-300 hover:opacity-60"
                                     >
                                         {item.label}
 
-                                        <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">
-                                            ↗
-                                        </span>
+                                        <TrackArrowIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                     </Motion.button>
                                 ))}
                             </nav>

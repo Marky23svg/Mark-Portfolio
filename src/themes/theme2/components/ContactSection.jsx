@@ -1,6 +1,7 @@
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
 import EditorialHeader from "./EditorialHeader.jsx";
 import Reveal from "./Reveal.jsx";
+import TrackArrowIcon from "./TrackArrowIcon.jsx";
 
 const socials = [
   { label: "LinkedIn", value: "Mark Justin Canuel", href: "https://www.linkedin.com/in/mark-justin-canuel-081bb7378/", Icon: FaLinkedin },
@@ -12,7 +13,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="theme2-page relative bg-[#0A0A0A] font-geist text-white dark:bg-black"
+      className="theme2-page relative bg-[#0A0A0A] font-geist text-white"
     >
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-8 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="08" label="Contact" meta="Open for Opportunities" dark />
@@ -23,7 +24,7 @@ export default function ContactSection() {
               <p className="mb-4 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
                 Start a Conversation
               </p>
-              <h2 className="font-montserrat text-[clamp(48px,8.5vw,138px)] font-black uppercase leading-[0.84] tracking-[-0.06em]">
+              <h2 className="font-montserrat text-[clamp(48px,8.5vw,138px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
                 Let&apos;s
                 <br />
                 connect<span className="text-white/30">.</span>
@@ -37,9 +38,7 @@ export default function ContactSection() {
               >
                 <FaEnvelope className="h-4 w-4 shrink-0 text-white/60 transition-colors group-hover:text-white" />
                 <span className="truncate">markjustincanuel2@gmail.com</span>
-                <span className="text-white/50 transition-transform duration-300 group-hover:translate-x-1">
-                  ↗
-                </span>
+                <TrackArrowIcon className="h-4 w-4 shrink-0 text-white/50 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </Reveal>
           </div>
@@ -67,9 +66,7 @@ export default function ContactSection() {
                           </span>
                         </span>
                       </span>
-                      <span className="text-white/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                        ↗
-                      </span>
+                      <TrackArrowIcon className="h-4 w-4 shrink-0 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   </Reveal>
                 );

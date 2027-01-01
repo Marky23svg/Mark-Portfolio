@@ -27,6 +27,8 @@ export default function Theme2Home() {
   const reducedMotion = useReducedMotion();
   const [selectedImage, setSelectedImage] = useState(null);
   const stackRef = useRef(null);
+  const projectsSpacerRef = useRef(null);
+  const certificationsSpacerRef = useRef(null);
   const graphicSpacerRef = useRef(null);
 
   useEffect(() => {
@@ -40,24 +42,35 @@ export default function Theme2Home() {
       raf = 0;
       const active = sticky.matches && !reducedMotion;
       const top = stack.getBoundingClientRect().top + window.scrollY;
+      const projectsExtra = projectsSpacerRef.current?.offsetHeight || 0;
+      const certificationsExtra = certificationsSpacerRef.current?.offsetHeight || 0;
       const extra = graphicSpacerRef.current?.offsetHeight || 0;
       const h = pages[0]?.offsetHeight || window.innerHeight;
       const layout = [];
       let flowTop = top;
 
       for (const el of stack.children) {
+        const pinExtra =
+          el.id === "projects"
+            ? projectsExtra
+            : el.id === "certifications"
+              ? certificationsExtra
+              : el.id === "graphic"
+                ? extra
+                : 0;
         layout.push({
           page: el.classList.contains("theme2-page") ? el : null,
           top: flowTop,
-          pinExtra: el.id === "graphic" ? extra : 0,
+          pinExtra,
         });
         flowTop += el.offsetHeight;
       }
 
       layout.forEach(({ page, top: pageTop, pinExtra }) => {
         if (!page) return;
+        const recedeStart = pageTop + pinExtra;
         const p = active
-          ? Math.max(0, Math.min(1, (window.scrollY - (pageTop + pinExtra)) / h))
+          ? Math.max(0, Math.min(1, (window.scrollY - recedeStart) / h))
           : 0;
         page.style.setProperty("--recede", p.toFixed(4));
         page.classList.toggle("theme2-page--recede", p > 0.001);
@@ -70,12 +83,15 @@ export default function Theme2Home() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
     return () => {
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
       pages.forEach((page) => {
         page.style.removeProperty("--recede");
+        page.style.removeProperty("top");
         page.classList.remove("theme2-page--recede");
       });
     };
@@ -83,7 +99,7 @@ export default function Theme2Home() {
 
   return (
     <div ref={stackRef} className="theme2-stack font-geist">
-      <section className="theme2-page relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-white font-geist text-black md:min-h-0">
+        <section className="theme2-page relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-white font-geist text-black md:min-h-0">
         <HelmetHero className="absolute inset-0" />
 
        {/*  <Motion.aside
@@ -94,9 +110,9 @@ export default function Theme2Home() {
             delay: reducedMotion ? 0 : 0.55,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="absolute top-[72px] left-4 z-20 w-[210px] border border-[#ECB121] bg-white/90 px-3.5 py-3 backdrop-blur-[2px] sm:top-auto sm:bottom-8 sm:left-8 sm:w-[235px] sm:px-4 sm:py-3.5 md:bottom-10 md:left-12"
+          className="absolute top-[72px] left-4 z-20 w-[210px] border border-[#FFED17] bg-white/90 px-3.5 py-3 backdrop-blur-[2px] sm:top-auto sm:bottom-8 sm:left-8 sm:w-[235px] sm:px-4 sm:py-3.5 md:bottom-10 md:left-12"
         >
-          <div className="flex items-center gap-3 text-[#ECB121]">
+          <div className="flex items-center gap-3 text-[#FFED17]">
             <MonogramMark />
             <div className="min-w-0">
               <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] leading-tight">
@@ -107,7 +123,7 @@ export default function Theme2Home() {
               </p>
             </div>
           </div>
-          <div className="my-3 h-px w-full bg-[#ECB121]" />
+          <div className="my-3 h-px w-full bg-[#FFED17]" />
           <ul className="space-y-1.5 text-[10px] font-medium tracking-[0.02em] text-black/80">
             <li>Frontend Development</li>
             <li>Web Applications</li>
@@ -122,8 +138,10 @@ export default function Theme2Home() {
       <AboutSection />
       <ExperienceSection />
       <ProjectsSection />
+      <div ref={projectsSpacerRef} aria-hidden="true" className="theme2-projects-spacer" />
       <SkillsSection />
       <CertificationsSection onPreview={setSelectedImage} />
+      <div ref={certificationsSpacerRef} aria-hidden="true" className="theme2-certifications-spacer" />
       <OnOffTrackSection />
       <GraphicSection onPreview={setSelectedImage} />
       <div ref={graphicSpacerRef} aria-hidden="true" className="theme2-graphic-spacer" />

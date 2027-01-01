@@ -68,7 +68,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="theme2-page relative bg-[#161616] font-geist text-white dark:bg-[#0a0a0a]"
+      className="theme2-page relative bg-[#161616] font-geist text-white"
     >
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="02" label="Experience" meta="Track Record / 2023—2026" dark />
@@ -79,17 +79,17 @@ export default function ExperienceSection() {
               <p className="mb-3 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
                 Career Timeline
               </p>
-              <h2 className="font-montserrat text-[clamp(44px,7vw,108px)] font-black uppercase leading-[0.84] tracking-[-0.06em]">
+              <h2 className="font-montserrat text-[clamp(44px,7vw,108px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
                 Track
                 <br />
-                record<span className="text-[#ECB121]">.</span>
+                record<span className="text-[#FFED17]">.</span>
               </h2>
             </Reveal>
 
-            <Reveal delay={0.14} className="mt-7 border-l border-[#ECB121] pl-5">
+            <Reveal delay={0.14} className="mt-7 border-l border-[#FFED17] pl-5">
               <div className="flex items-center gap-3 font-geist text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-                <span className="text-[#ECB121]">{current.year}</span>
-                <span className="h-px w-6 bg-[#ECB121]" />
+                <span className="text-[#FFED17]">{current.year}</span>
+                <span className="h-px w-6 bg-[#FFED17]" />
                 <span>{current.type}</span>
               </div>
               <h3 className="mt-3 font-montserrat text-xl font-extrabold uppercase tracking-[-0.02em] sm:text-2xl">
@@ -111,7 +111,7 @@ export default function ExperienceSection() {
                 type="button"
                 aria-label="Previous experience"
                 onClick={() => setActive((i) => (i - 1 + experience.length) % experience.length)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#ECB121] hover:text-black"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#FFED17] hover:text-black"
               >
                 ←
               </button>
@@ -119,7 +119,7 @@ export default function ExperienceSection() {
                 type="button"
                 aria-label="Next experience"
                 onClick={() => setActive((i) => (i + 1) % experience.length)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#ECB121] hover:text-black"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#FFED17] hover:text-black"
               >
                 →
               </button>
@@ -142,7 +142,7 @@ export default function ExperienceSection() {
                     <span className="flex items-center gap-4 min-w-0">
                       <span
                         className={`h-8 w-0.5 shrink-0 transition-colors duration-300 ${
-                          active === index ? "bg-[#ECB121]" : "bg-white/15"
+                          active === index ? "bg-[#FFED17]" : "bg-white/15"
                         }`}
                       />
                       <span className="min-w-0">

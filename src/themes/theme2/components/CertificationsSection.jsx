@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import EditorialHeader from "./EditorialHeader.jsx";
 import Reveal from "./Reveal.jsx";
@@ -21,16 +22,91 @@ const certificates = [
 ];
 
 export default function CertificationsSection({ onPreview }) {
-  const railRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
 
-  const slide = (direction) => {
-    railRef.current?.scrollBy({ left: direction * 340, behavior: "smooth" });
-  };
+  useEffect(() => {
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!section || !viewport || !track) return undefined;
+
+    const spacer =
+      section.nextElementSibling?.classList.contains("theme2-certifications-spacer")
+        ? section.nextElementSibling
+        : null;
+    const inStack = Boolean(section.closest(".theme2-stack"));
+    const sticky = window.matchMedia("(min-width: 768px) and (min-height: 700px)");
+    let raf = 0;
+    let lastTranslate = null;
+
+    const update = () => {
+      raf = 0;
+      const active = inStack && Boolean(spacer) && sticky.matches && !reducedMotion;
+      const maxTranslate = Math.max(0, track.offsetWidth - viewport.clientWidth);
+      const distance = active ? maxTranslate : 0;
+
+      if (spacer) {
+        const nextHeight = `${distance}px`;
+        if (spacer.style.height !== nextHeight) spacer.style.height = nextHeight;
+      }
+
+      if (!active) {
+        lastTranslate = null;
+        track.style.transform = "";
+        return;
+      }
+
+      if (viewport.scrollLeft !== 0) viewport.scrollLeft = 0;
+
+      const pinStart =
+        spacer.getBoundingClientRect().top + window.scrollY - section.offsetHeight;
+      const progress =
+        distance > 0
+          ? Math.max(0, Math.min(1, (window.scrollY - pinStart) / distance))
+          : 1;
+      const nextTranslate = (-progress * maxTranslate).toFixed(2);
+
+      if (nextTranslate !== lastTranslate) {
+        track.style.transform = `translate3d(${nextTranslate}px, 0, 0)`;
+        lastTranslate = nextTranslate;
+      }
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    sticky.addEventListener("change", schedule);
+
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    observer?.observe(viewport);
+    observer?.observe(track);
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      sticky.removeEventListener("change", schedule);
+      observer?.disconnect();
+      track.style.transform = "";
+      if (spacer) spacer.style.height = "";
+    };
+  }, [reducedMotion]);
 
   return (
     <section
+      ref={sectionRef}
       id="certifications"
-      className="theme2-page relative bg-[#161616] font-geist text-white dark:bg-[#0a0a0a]"
+      className="theme2-page relative bg-[#161616] font-geist text-white"
     >
       <div className="relative z-10 flex flex-1 flex-col px-5 pb-10 sm:px-8 md:px-12 lg:px-16">
         <EditorialHeader index="05" label="Certifications" meta="Credentials / 01—07" dark />
@@ -42,37 +118,20 @@ export default function CertificationsSection({ onPreview }) {
                 <p className="mb-3 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
                   Verified Milestones
                 </p>
-                <h2 className="font-montserrat text-[clamp(44px,7vw,110px)] font-black uppercase leading-[0.84] tracking-[-0.06em]">
+                <h2 className="font-montserrat text-[clamp(44px,7vw,110px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
                   Credentials<span className="text-white/30">.</span>
                 </h2>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Scroll certificates left"
-                  onClick={() => slide(-1)}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center border border-white/25 text-sm transition-colors hover:bg-white hover:text-black"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  aria-label="Scroll certificates right"
-                  onClick={() => slide(1)}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center border border-white/25 text-sm transition-colors hover:bg-white hover:text-black"
-                >
-                  →
-                </button>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.14} className="mt-8">
             <div
-              ref={railRef}
-              className="theme2-rail flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
+              ref={viewportRef}
+              className="theme2-certifications-viewport theme2-rail"
             >
-              {certificates.map((cert, index) => (
+              <div ref={trackRef} className="theme2-certifications-track flex w-max gap-4">
+                {certificates.map((cert, index) => (
                 <button
                   key={cert.id}
                   type="button"
@@ -101,14 +160,15 @@ export default function CertificationsSection({ onPreview }) {
                   <p className="min-h-[48px] px-3 py-3 font-geist text-[11px] font-semibold uppercase leading-snug tracking-[0.06em] text-white/80 transition-colors group-hover:text-white">
                     {cert.title}
                   </p>
-                </button>
-              ))}
+                  </button>
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>
 
         <div className="flex items-center justify-between border-t border-white/15 pt-3 font-geist text-[9px] font-semibold uppercase tracking-[0.2em] text-white/35">
-          <span>Drag or use arrows to browse</span>
+          <span>Scroll to explore</span>
           <span>07 Credentials</span>
         </div>
       </div>

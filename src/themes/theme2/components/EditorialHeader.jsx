@@ -5,10 +5,10 @@ export default function EditorialHeader({ index, label, meta = "MARK JUSTIN CANU
         dark ? "border-white/20 text-white/60" : "border-black/15 text-black/50"
       }`}
     >
-      <span className="font-geist text-[10px] font-bold uppercase tracking-[0.22em] text-[#ECB121]">
+      <span className="font-geist text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFED17]">
         {index} / {label}
       </span>
-      <span className="hidden font-geist text-[10px] font-semibold uppercase tracking-[0.18em] sm:block">
+      <span className="hidden font-geist text-[10px] text-[#FFED17] font-semibold uppercase tracking-[0.18em] sm:block">
         {meta}
       </span>
     </div>

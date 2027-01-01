@@ -52,7 +52,7 @@ export default function HelmetHero({ className = "" }) {
           type="button"
           onClick={() => setFull((v) => !v)}
           aria-pressed={full}
-          className="cursor-pointer border border-[#ECB121] bg-[#F4F2ED]/0 px-4 py-2.5 font-geist text-[10px] font-bold uppercase tracking-[0.18em] text-[#ECB121] hover:text-white backdrop-blur-sm transition-colors duration-300 hover:border-[#ECB121] hover:bg-[#ECB121] hover:text-black"
+          className="cursor-pointer border border-[#FFED17] bg-[#F4F2ED]/0 px-4 py-2.5 font-geist text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFED17] hover:text-white backdrop-blur-sm transition-colors duration-300 hover:border-[#FFED17] hover:bg-[#FFED17] hover:text-black"
         >
           {full ? "Remove helmet" : "Wear helmet"}
         </button>
