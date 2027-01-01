@@ -79,17 +79,17 @@ export default function ExperienceSection() {
               <p className="mb-3 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
                 Career Timeline
               </p>
-              <h2 className="font-montserrat text-[clamp(44px,7vw,108px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
+              <h2 className="font-montserrat text-[clamp(44px,7vw,108px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#C4143B]">
                 Track
                 <br />
-                record<span className="text-[#FFED17]">.</span>
+                record<span className="text-[#C4143B]">.</span>
               </h2>
             </Reveal>
 
-            <Reveal delay={0.14} className="mt-7 border-l border-[#FFED17] pl-5">
+            <Reveal delay={0.14} className="mt-7 border-l border-[#C4143B] pl-5">
               <div className="flex items-center gap-3 font-geist text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-                <span className="text-[#FFED17]">{current.year}</span>
-                <span className="h-px w-6 bg-[#FFED17]" />
+                <span className="text-[#C4143B]">{current.year}</span>
+                <span className="h-px w-6 bg-[#C4143B]" />
                 <span>{current.type}</span>
               </div>
               <h3 className="mt-3 font-montserrat text-xl font-extrabold uppercase tracking-[-0.02em] sm:text-2xl">
@@ -111,7 +111,7 @@ export default function ExperienceSection() {
                 type="button"
                 aria-label="Previous experience"
                 onClick={() => setActive((i) => (i - 1 + experience.length) % experience.length)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#FFED17] hover:text-black"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#C4143B] hover:text-white"
               >
                 ←
               </button>
@@ -119,7 +119,7 @@ export default function ExperienceSection() {
                 type="button"
                 aria-label="Next experience"
                 onClick={() => setActive((i) => (i + 1) % experience.length)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#FFED17] hover:text-black"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-white/25 transition-colors hover:bg-[#C4143B] hover:text-white"
               >
                 →
               </button>
@@ -142,7 +142,7 @@ export default function ExperienceSection() {
                     <span className="flex items-center gap-4 min-w-0">
                       <span
                         className={`h-8 w-0.5 shrink-0 transition-colors duration-300 ${
-                          active === index ? "bg-[#FFED17]" : "bg-white/15"
+                          active === index ? "bg-[#C4143B]" : "bg-white/15"
                         }`}
                       />
                       <span className="min-w-0">

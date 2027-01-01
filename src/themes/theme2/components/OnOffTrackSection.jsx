@@ -12,7 +12,7 @@ function ArrowButton({ onClick, label }) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="theme2-onoff-btn group flex shrink-0 cursor-pointer items-center justify-center border border-black/15 bg-[#FFED17] text-neutral-950 transition-colors duration-300 hover:border-neutral-950 hover:bg-neutral-950 hover:text-[#FFED17]"
+      className="theme2-onoff-btn group flex shrink-0 cursor-pointer items-center justify-center border border-black/15 bg-[#C4143B] text-white transition-colors duration-300 hover:border-neutral-950 hover:bg-neutral-950 hover:text-[#C4143B]"
     >
       <svg
         viewBox="0 0 24 24"

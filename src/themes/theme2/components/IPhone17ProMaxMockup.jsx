@@ -1,6 +1,6 @@
 function IPhone17ProMaxMockup({ src, children, className = "", title = "iPhone Screen" }) {
   return (
-    <div className={`relative mx-auto transition-transform duration-300 hover:-translate-y-2 ${className}`} style={{ width: '250px' }}>
+    <div className={`relative mx-auto transition-transform duration-300 hover:-translate-y-2 ${className}`} style={{ width: "var(--phone-w, 250px)" }}>
 
       {/* Outer frame - Titanium Space Black */}
       <div className="relative rounded-[40px] border border-neutral-600 overflow-hidden" style={{
@@ -23,7 +23,7 @@ function IPhone17ProMaxMockup({ src, children, className = "", title = "iPhone S
           <div className="relative overflow-hidden rounded-[37px]" style={{ aspectRatio: '9/18' }}>
 
             {/* Screen content */}
-            <div className="absolute inset-0 bg-black" />
+            <div className="absolute inset-0 bg-white" />
             {src ? (
               <img src={src} alt={title} className="relative w-full h-full object-cover object-top z-10" />
             ) : (
@@ -49,7 +49,7 @@ function IPhone17ProMaxMockup({ src, children, className = "", title = "iPhone S
 
             {/* Status bar time */}
             <div className="absolute top-4 left-9 z-30 -mt-3">
-              <span className="text-black text-[11px] font-semibold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>9:23</span>
+              <span className="text-black text-[11px] font-semibold">9:23</span>
             </div>
 
             {/* Status bar icons */}
@@ -59,9 +59,9 @@ function IPhone17ProMaxMockup({ src, children, className = "", title = "iPhone S
                   <div key={i} className="w-[3px] rounded-sm bg-black" style={{ height: `${h * 2}px`, opacity: i < 3 ? 1 : 0.4 }} />
                 ))}
               </div>
-              <div className="w-4 h-2.5 rounded-sm border border-white/80 relative ml-0.5">
+              <div className="w-4 h-2.5 rounded-sm border border-neutral-900/80 relative ml-0.5">
                 <div className="absolute inset-[2px] right-[3px] bg-green-500 rounded-sm" />
-                <div className="absolute -right-[3px] top-1/2 -translate-y-1/2 w-[2px] h-1.5 bg-white/60 rounded-r-sm" />
+                <div className="absolute -right-[3px] top-1/2 -translate-y-1/2 w-[2px] h-1.5 bg-neutral-900/60 rounded-r-sm" />
               </div>
             </div>
 

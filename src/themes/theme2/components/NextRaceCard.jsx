@@ -33,8 +33,9 @@ export default function NextRaceCard({ className = "" }) {
   "
   fill=""
   fillOpacity="0.97"
-  stroke="rgba(0,0,0,0.3)"
+  stroke="#C4143B"
   strokeWidth="1"
+  strokeOpacity="0.4"
 />
       </svg>
 
@@ -55,7 +56,9 @@ export default function NextRaceCard({ className = "" }) {
             src={circuit}
             alt="Marikina GP circuit layout"
             className="h-auto w-full max-w-[112px] object-contain select-none sm:max-w-[124px]"
-            style={{ filter: "brightness(0) opacity(0.82)" }}
+            style={{
+  filter: "brightness(0) saturate(100%) invert(17%) sepia(91%) saturate(4200%) hue-rotate(337deg) brightness(85%) contrast(105%)"
+}}
             draggable="false"
           />
         </div>
@@ -67,7 +70,7 @@ export default function NextRaceCard({ className = "" }) {
           </p>
 
           <p className="mt-2 text-[7px] font-semibold uppercase tracking-[0.16em] text-black/45 sm:text-[8px]">
-            Marikina, Philippines
+            
           </p>
         </div>
       </div>

@@ -226,29 +226,11 @@ export const fragmentShader = `
       clamp(od, 0.0, 1.0)
     ).a * inside(local);
 
-    // Continuous scanner — instantly resets at the bottom
-    float waveDuration = 0.8;
-    float wavePos = mod(uTime, waveDuration) / waveDuration;
-
-    // Scanner thickness
-    float waveWidth = 0.25;
-    float edgeSoftness = 0.012;
-
-    // Only the area directly underneath the scanner becomes invisible
-    float scannerMask = 1.0 - smoothstep(
-      waveWidth * 0.5,
-      waveWidth,
-      abs(local.y - wavePos)
-    );
-
-    // Everything except the scanner area remains visible
-    float outlineVisibility = 1.0 - scannerMask;
-
     // Outline opacity
     float outlineOpacity = 0.2;
 
     float finalOutlineAlpha =
-      line * outlineOpacity * outlineVisibility * (1.0 - reveal);
+      line * outlineOpacity * (1.0 - reveal);
 
     vec4 outline = vec4(
       vec3(0.32),

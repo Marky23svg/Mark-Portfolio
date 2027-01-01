@@ -110,9 +110,9 @@ export default function Theme2Home() {
             delay: reducedMotion ? 0 : 0.55,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="absolute top-[72px] left-4 z-20 w-[210px] border border-[#FFED17] bg-white/90 px-3.5 py-3 backdrop-blur-[2px] sm:top-auto sm:bottom-8 sm:left-8 sm:w-[235px] sm:px-4 sm:py-3.5 md:bottom-10 md:left-12"
+          className="absolute top-[72px] left-4 z-20 w-[210px] border border-[#C4143B] bg-white/90 px-3.5 py-3 backdrop-blur-[2px] sm:top-auto sm:bottom-8 sm:left-8 sm:w-[235px] sm:px-4 sm:py-3.5 md:bottom-10 md:left-12"
         >
-          <div className="flex items-center gap-3 text-[#FFED17]">
+          <div className="flex items-center gap-3 text-[#C4143B]">
             <MonogramMark />
             <div className="min-w-0">
               <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] leading-tight">
@@ -123,7 +123,7 @@ export default function Theme2Home() {
               </p>
             </div>
           </div>
-          <div className="my-3 h-px w-full bg-[#FFED17]" />
+          <div className="my-3 h-px w-full bg-[#C4143B]" />
           <ul className="space-y-1.5 text-[10px] font-medium tracking-[0.02em] text-black/80">
             <li>Frontend Development</li>
             <li>Web Applications</li>

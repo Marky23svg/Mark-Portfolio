@@ -184,7 +184,7 @@ export default function ProjectsSection() {
         </div>
 
         <div className="theme2-projects-header">
-          <h2 className="theme2-projects-heading font-montserrat text-[clamp(46px,8vw,120px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
+          <h2 className="theme2-projects-heading font-montserrat text-[clamp(46px,8vw,120px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#C4143B]">
             RECENT
             <br />
             PROJECTS.

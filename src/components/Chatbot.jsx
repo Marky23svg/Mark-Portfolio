@@ -1,6 +1,6 @@
 // Chatbot.jsx
 import React, { useState } from 'react';
-import { LuMessageCircle } from "react-icons/lu";
+import { RiMessageFill } from "react-icons/ri";
 import { RiSendPlaneFill } from "react-icons/ri";
 import { CgClose } from "react-icons/cg";
 import { FaCircle } from "react-icons/fa";
@@ -191,9 +191,9 @@ Respond as Mark (natural, helpful, concise, and intelligent):
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="w-14 h-14 bg-black dark:bg-white dark:text-black flex items-center justify-center rounded-full shadow-lg text-white text-2xl cursor-pointer"
+          className="w-14 h-14 bg-black dark:bg-white dark:text-black flex items-center justify-center rounded shadow-lg text-white text-2xl cursor-pointer"
         >
-          <LuMessageCircle />
+          <RiMessageFill />
         </button>
       )}
 

@@ -100,7 +100,7 @@ export default function GraphicSection({ onPreview }) {
             <p className="mb-3 font-geist text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
               Photoshop &amp; Visual Composition
             </p>
-            <h2 className="font-montserrat text-[clamp(44px,7vw,110px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#FFED17]">
+            <h2 className="font-montserrat text-[clamp(44px,7vw,110px)] font-black uppercase leading-[0.84] tracking-[-0.06em] text-[#C4143B]">
               Graphic
               <br />
               Design<span className="text-white/30">.</span>
